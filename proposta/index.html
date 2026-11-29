@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposta · Hotel Fazenda Vale Real</title>
+<meta name="description" content="Proposta da Life Creative para a página de bio do Hotel Fazenda Vale Real.">
+<meta name="theme-color" content="#14201a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101a14; --bg2:#16241c; --card:rgba(255,255,255,.05); --card-hi:rgba(255,255,255,.09);
+    --line:rgba(214,186,130,.22); --ink:#f3efe6; --muted:#b5b9a8;
+    --gold:#d6ba82; --gold-2:#f1dcae; --wa:#25c26a; --red:#e48a7a;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(120% 50% at 50% 0%,var(--bg2),var(--bg) 70%) fixed,var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+
+  .hero{position:relative;margin:0 -16px;height:240px;overflow:hidden}
+  .hero .img{position:absolute;inset:0;background:url(../sede.jpg) center 70%/cover;animation:kb 18s ease-in-out infinite alternate}
+  @keyframes kb{to{transform:scale(1.12)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,26,20,.35),var(--bg2))}
+  .head{position:relative;z-index:1;text-align:center;margin-top:-110px}
+  .kicker{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2rem,7vw,2.8rem);line-height:1.05;margin:8px 0}
+  h1 em{color:var(--gold-2)}
+  .sub{color:var(--muted);max-width:520px;margin:0 auto}
+
+  section{margin-top:44px}
+  h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.75rem;line-height:1.1;margin-bottom:6px}
+  .lead{color:var(--muted);margin-bottom:18px}
+  .num{display:inline-block;font-size:.7rem;letter-spacing:.25em;color:var(--gold);margin-bottom:4px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(10px)}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){.compare{grid-template-columns:1fr}}
+  .compare h3{font-size:.95rem;margin-bottom:10px}
+  .compare ul{list-style:none;display:grid;gap:8px;font-size:.9rem}
+  .bad li::before{content:"✕";color:var(--red);font-weight:700;margin-right:8px}
+  .good li::before{content:"✓";color:var(--wa);font-weight:700;margin-right:8px}
+  .good{border-color:rgba(214,186,130,.55);background:linear-gradient(160deg,rgba(214,186,130,.10),var(--card))}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+  .stats b{display:block;font-family:"Cormorant Garamond",serif;font-size:2rem;color:var(--gold-2);line-height:1}
+  .stats span{font-size:.78rem;color:var(--muted)}
+
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}
+  @media (max-width:680px){.plans{grid-template-columns:1fr}}
+  .plan{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;transition:transform .4s var(--ease),box-shadow .4s}
+  .plan:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(214,186,130,.4)}
+  .plan h3{font-family:"Cormorant Garamond",serif;font-size:1.5rem}
+  .plan .for{font-size:.8rem;color:var(--muted);min-height:2.6em}
+  .price{margin:14px 0 2px;font-size:.8rem;color:var(--muted)}
+  .price b{font-family:"Cormorant Garamond",serif;font-size:2.2rem;color:var(--ink);font-weight:700}
+  .monthly{font-size:.85rem;color:var(--gold-2);font-weight:600}
+  .plan ul{list-style:none;display:grid;gap:7px;margin:16px 0 18px;font-size:.86rem;flex:1}
+  .plan li::before{content:"✓";color:var(--gold);margin-right:8px;font-weight:700}
+  .plan li.no{color:rgba(181,185,168,.5)} .plan li.no::before{content:"–";color:inherit}
+  .plan .choose{display:block;text-align:center;padding:11px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:.9rem;transition:background .3s}
+  .plan .choose:hover{background:var(--card-hi)}
+  .plan.star{border:1px solid var(--gold);background:linear-gradient(170deg,rgba(214,186,130,.16),rgba(255,255,255,.04) 60%);box-shadow:0 20px 50px -20px rgba(214,186,130,.5)}
+  .plan.star .choose{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1b1a12;border:0;font-weight:700}
+  .ribbon{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1b1a12;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
+
+  .roi{text-align:center;padding:28px 20px}
+  .roi p{font-family:"Cormorant Garamond",serif;font-size:1.6rem;line-height:1.2}
+  .roi p b{color:var(--gold-2)}
+  .roi small{display:block;color:var(--muted);margin-top:8px;font-size:.85rem}
+
+  .steps{display:grid;gap:10px;counter-reset:s}
+  .step{display:flex;gap:14px;align-items:flex-start}
+  .step::before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);font-weight:700}
+  .step b{display:block}
+  .step span{color:var(--muted);font-size:.9rem}
+
+  .terms{list-style:none;display:grid;gap:6px;font-size:.86rem;color:var(--muted)}
+  .terms li::before{content:"•";color:var(--gold);margin-right:8px}
+
+  .final{text-align:center;margin-top:48px}
+  .wa{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:linear-gradient(135deg,#1f9d57,#2fcf77);color:#fff;font-weight:700;box-shadow:0 12px 34px -8px rgba(37,194,106,.6);animation:breathe 2.8s ease-in-out infinite}
+  .wa::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite}
+  @keyframes breathe{50%{box-shadow:0 14px 44px -6px rgba(37,194,106,.85)}}
+  @keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+  .link{display:inline-block;margin-top:14px;color:var(--gold);text-decoration:underline;font-size:.9rem}
+  footer{text-align:center;margin-top:40px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  footer p{letter-spacing:0;text-transform:none;color:var(--muted);font-size:.78rem;margin-top:6px}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hero"><div class="img"></div></div>
+    <div class="head">
+      <p class="kicker reveal">Proposta exclusiva · Life Creative</p>
+      <h1 class="reveal">Hotel Fazenda <em>Vale Real</em></h1>
+      <p class="sub reveal">Uma página de bio à altura de 36 anos de história, feita para transformar seguidores em reservas.</p>
+    </div>
+  </header>
+
+  <section class="reveal">
+    <span class="num">01 · O CENÁRIO</span>
+    <h2>Vocês já têm a atenção. Falta o caminho até a reserva.</h2>
+    <p class="lead">O perfil tem um alcance que poucos hotéis da Serra Gaúcha têm:</p>
+    <div class="card stats">
+      <div><b>1,4 mi</b><span>seguidores</span></div>
+      <div><b>2,1 mi</b><span>views em um reel</span></div>
+      <div><b>4,1★</b><span>775 avaliações</span></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <span class="num">02 · O LINK DA BIO</span>
+    <h2>Hoje vs. com a nova página</h2>
+    <p class="lead">Quem clica no link da bio está interessado e quase pronto para reservar. O que essa pessoa encontra faz diferença.</p>
+    <div class="compare">
+      <div class="card bad">
+        <h3>Hoje</h3>
+        <ul>
+          <li>Sem preços nem pacotes</li>
+          <li>Sem localização nem avaliações</li>
+          <li>Visual genérico, igual a qualquer perfil</li>
+          <li>Link levando para outra empresa de marketing</li>
+        </ul>
+      </div>
+      <div class="card good">
+        <h3>Com a nova página</h3>
+        <ul>
+          <li>Valores do Passar o Dia e do Réveillon à vista</li>
+          <li>WhatsApp com a mensagem já pronta</li>
+          <li>Nota do Google, Maps e Grupo de Promoções</li>
+          <li>Visual premium, com a cara do hotel</li>
+        </ul>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:16px"><a class="link" href="../" target="_blank">Ver a página funcionando →</a></p>
+  </section>
+
+  <section class="reveal">
+    <span class="num">03 · INVESTIMENTO</span>
+    <h2>Escolha o formato ideal</h2>
+    <p class="lead">Todos os pacotes incluem a página criada, testada e no ar.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Completo</h3>
+        <p class="for">Para quem quer a bio sempre atualizada com campanhas.</p>
+        <p class="price">criação <b>R$ 1.197</b></p>
+        <p class="monthly">+ R$ 247/mês</p>
+        <ul>
+          <li>Página da bio premium</li>
+          <li>Domínio próprio</li>
+          <li>Atualizações ilimitadas</li>
+          <li>Relatório mensal de cliques</li>
+          <li>1 página de campanha por mês (Réveillon, Black Friday…)</li>
+        </ul>
+        <a class="choose" data-wa="Olá, Luciane! Tenho interesse no pacote COMPLETO para o Hotel Vale Real.">Quero o Completo</a>
+      </div>
+
+      <div class="plan star">
+        <span class="ribbon">Mais escolhido</span>
+        <h3>Recomendado</h3>
+        <p class="for">O equilíbrio ideal entre presença e praticidade.</p>
+        <p class="price">criação <b>R$ 697</b></p>
+        <p class="monthly">+ R$ 127/mês</p>
+        <ul>
+          <li>Página da bio premium</li>
+          <li>Domínio próprio</li>
+          <li>Até 4 atualizações por mês</li>
+          <li>Relatório mensal de cliques</li>
+          <li class="no">Páginas de campanha</li>
+        </ul>
+        <a class="choose" data-wa="Olá, Luciane! Tenho interesse no pacote RECOMENDADO para o Hotel Vale Real.">Quero o Recomendado</a>
+      </div>
+
+      <div class="plan">
+        <h3>Essencial</h3>
+        <p class="for">Página pronta, sem mensalidade.</p>
+        <p class="price">criação <b>R$ 497</b></p>
+        <p class="monthly">sem mensalidade</p>
+        <ul>
+          <li>Página da bio premium</li>
+          <li class="no">Domínio próprio</li>
+          <li>Alterações avulsas: R$ 50 cada</li>
+          <li class="no">Relatório de cliques</li>
+          <li class="no">Páginas de campanha</li>
+        </ul>
+        <a class="choose" data-wa="Olá, Luciane! Tenho interesse no pacote ESSENCIAL para o Hotel Vale Real.">Quero o Essencial</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="card roi">
+      <p>Uma única reserva do Réveillon (<b>R$ 2.000</b>) já paga a página quase <b>3 vezes</b>.</p>
+      <small>E a mensalidade do Recomendado custa pouco mais que um adulto no Passar o Dia.</small>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <span class="num">04 · COMO FUNCIONA</span>
+    <h2>No ar em até 3 dias úteis</h2>
+    <div class="steps" style="margin-top:14px">
+      <div class="step"><div><b>Vocês escolhem o pacote</b><span>É só tocar no botão e falar comigo no WhatsApp.</span></div></div>
+      <div class="step"><div><b>Envio de fotos e informações</b><span>Fotos em alta qualidade e valores atualizados.</span></div></div>
+      <div class="step"><div><b>Ajustes e aprovação</b><span>Vocês revisam e pedem o que quiserem mudar.</span></div></div>
+      <div class="step"><div><b>Página no ar</b><span>Troco o link da bio e acompanho os resultados.</span></div></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <span class="num">05 · CONDIÇÕES</span>
+    <ul class="terms" style="margin-top:10px">
+      <li>Criação: 50% na aprovação e 50% na entrega, via Pix.</li>
+      <li>Mensalidade a partir do 2º mês, sem fidelidade. Cancele quando quiserem.</li>
+      <li>Domínio (cerca de R$ 40/ano) registrado no nome do hotel.</li>
+      <li>Proposta válida por 7 dias.</li>
+    </ul>
+  </section>
+
+  <div class="final reveal">
+    <h2>Vamos colocar no ar?</h2>
+    <p class="lead">Respondo rapidinho e tiro qualquer dúvida.</p>
+    <a class="wa" data-wa="Olá, Luciane! Vi a proposta para o Hotel Vale Real e quero conversar.">Falar com a Luciane no WhatsApp</a>
+  </div>
+
+  <footer>
+    Life Creative
+    <p>Sites, landing pages e presença digital</p>
+  </footer>
+</div>
+
+<script>
+  // TROQUE pelo seu número com DDI + DDD (ex.: 5551999999999)
+  const MEU_WHATS = "55SEUNUMERO";
+  document.querySelectorAll("[data-wa]").forEach(el => {
+    el.href = "https://wa.me/" + MEU_WHATS + "?text=" + encodeURIComponent(el.dataset.wa);
+    el.target = "_blank"; el.rel = "noopener";
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
