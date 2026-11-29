@@ -5,96 +5,137 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hotel Fazenda Vale Real</title>
 <meta name="description" content="Hotel Fazenda Vale Real na Serra Gaúcha, Caxias do Sul-RS. Hospedagem e Passar o Dia aos finais de semana. Reserve pelo WhatsApp.">
+<meta name="theme-color" content="#14201a">
 <meta property="og:title" content="Hotel Fazenda Vale Real · Serra Gaúcha">
 <meta property="og:description" content="Hospedagem e Passar o Dia aos finais de semana. Reserve pelo WhatsApp.">
 <meta property="og:image" content="sede.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f5efe4; --card:#fffaf2; --ink:#21301f; --muted:#5e6b58;
-    --green:#2f5d34; --terra:#c26a3d; --line:#e4dac8; --wa:#1fae5b;
-    --shadow:0 4px 16px rgba(33,48,31,.08);
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#141a13; --card:#1d251c; --ink:#eef0e6; --muted:#a9b3a1;
-      --green:#8cc48f; --terra:#e39467; --line:#2e3a2c; --shadow:0 4px 16px rgba(0,0,0,.3);
-    }
+    --bg:#101a14; --bg2:#16241c; --card:rgba(255,255,255,.06); --card-hi:rgba(255,255,255,.10);
+    --line:rgba(214,186,130,.22); --ink:#f3efe6; --muted:#b5b9a8;
+    --gold:#d6ba82; --gold-2:#f1dcae; --wa:#25c26a;
+    --ease:cubic-bezier(.2,.8,.2,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+  html{scroll-behavior:smooth}
+  body{background:radial-gradient(120% 60% at 50% 0%,var(--bg2),var(--bg) 70%) fixed,var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:460px;margin:0 auto;padding:0 16px 28px}
+  .wrap{max-width:460px;margin:0 auto;padding:0 16px 28px;position:relative}
 
-  .hero{height:130px;margin:0 -16px;background:url(sede.jpg) center 70%/cover;position:relative}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--bg))}
-  .profile{position:relative;text-align:center;margin-top:-52px}
-  .avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);box-shadow:var(--shadow)}
-  h1{font-family:Fraunces,Georgia,serif;font-size:1.5rem;line-height:1.15;margin-top:6px}
-  .meta{font-size:.85rem;color:var(--muted);margin-top:2px}
-  .meta b{color:var(--ink)} .stars{color:#e0a100}
-  .open{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:.8rem;font-weight:600}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 3px rgba(31,174,91,.2)}
+  /* Partículas de luz flutuando */
+  .glow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .glow i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--gold-2);opacity:0;filter:blur(.5px);box-shadow:0 0 10px var(--gold);animation:rise linear infinite}
+  @keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.7}100%{transform:translateY(-105vh) translateX(30px);opacity:0}}
 
-  .links{display:grid;gap:9px;margin-top:16px}
-  .btn,summary{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-weight:600;font-size:.95rem;cursor:pointer}
-  .btn small,summary small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
-  .ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(63,122,69,.12);font-size:1rem}
-  .arr{margin-left:auto;color:var(--muted);transition:transform .2s}
-  .btn.primary{background:var(--wa);color:#fff;border-color:transparent}
-  .btn.primary .ic{background:rgba(255,255,255,.2)}
-  .btn.primary small,.btn.primary .arr{color:rgba(255,255,255,.9)}
+  /* Topo com zoom lento */
+  .hero{height:170px;margin:0 -16px;position:relative;overflow:hidden}
+  .hero .img{position:absolute;inset:0;background:url(sede.jpg) center 70%/cover;animation:kenburns 18s ease-in-out infinite alternate}
+  @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.15) translateY(-6px)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,26,20,.1) 0%,rgba(16,26,20,.5) 55%,var(--bg2) 100%)}
 
-  details{border-radius:14px}
-  summary{list-style:none} summary::-webkit-details-marker{display:none}
-  details[open] summary{border-radius:14px 14px 0 0;box-shadow:none}
+  .profile{position:relative;z-index:1;text-align:center;margin-top:-58px}
+  .ring{width:96px;height:96px;margin:0 auto;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,var(--gold),#7a6337,var(--gold-2),#7a6337,var(--gold));animation:spin 6s linear infinite}
+  .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg2);animation:spin 6s linear infinite reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .kicker{margin-top:12px;font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:2rem;line-height:1.05;margin-top:4px;
+     background:linear-gradient(90deg,var(--ink) 0%,var(--gold-2) 25%,var(--ink) 50%,var(--ink) 100%);background-size:250% 100%;
+     -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
+  @keyframes shine{0%,30%{background-position:100% 0}70%,100%{background-position:-50% 0}}
+  .meta{display:block;font-size:.84rem;color:var(--muted);margin-top:4px}
+  .meta b{color:var(--ink)} .stars{color:var(--gold);letter-spacing:1px}
+  .open{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.76rem;font-weight:500;backdrop-filter:blur(8px)}
+  .dot{position:relative;width:7px;height:7px;border-radius:50%;background:var(--wa)}
+  .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:ping 1.8s var(--ease) infinite}
+  @keyframes ping{to{transform:scale(3);opacity:0}}
+
+  /* Botões */
+  .links{display:grid;gap:10px;margin-top:20px;position:relative;z-index:1}
+  .btn,summary{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.95rem;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .35s var(--ease),background .35s,border-color .35s,box-shadow .35s}
+  .btn:hover,summary:hover{transform:translateY(-2px);background:var(--card-hi);border-color:rgba(214,186,130,.5);box-shadow:0 10px 30px -10px rgba(214,186,130,.35)}
+  .btn:active,summary:active{transform:scale(.97)}
+  .btn small,summary small{display:block;font-weight:400;color:var(--muted);font-size:.77rem}
+  .ic{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(214,186,130,.12);border:1px solid var(--line);font-size:1rem;transition:transform .4s var(--ease)}
+  .btn:hover .ic,summary:hover .ic{transform:rotate(-8deg) scale(1.08)}
+  .arr{margin-left:auto;color:var(--gold);transition:transform .35s var(--ease)}
+  .btn:hover .arr{transform:translateX(4px)}
+
+  .btn.primary{background:linear-gradient(135deg,#1f9d57,#2fcf77);border-color:transparent;color:#fff;box-shadow:0 10px 30px -8px rgba(37,194,106,.55);animation:breathe 2.8s ease-in-out infinite}
+  .btn.primary .ic{background:rgba(255,255,255,.18);border-color:transparent}
+  .btn.primary small,.btn.primary .arr{color:rgba(255,255,255,.92)}
+  @keyframes breathe{50%{box-shadow:0 12px 40px -6px rgba(37,194,106,.8)}}
+  /* Brilho que atravessa o botão */
+  .btn.primary::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite}
+  @keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+
+  /* Acordeões */
+  details summary{list-style:none} summary::-webkit-details-marker{display:none}
+  details[open] summary{border-radius:16px 16px 0 0;border-bottom-color:transparent}
   details[open] .arr{transform:rotate(180deg)}
-  .panel{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:4px 14px 14px;font-size:.88rem}
+  .panel{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:4px 14px 14px;font-size:.88rem;backdrop-filter:blur(10px)}
+  details[open] .panel{animation:drop .45s var(--ease)}
+  @keyframes drop{from{opacity:0;transform:translateY(-8px)}}
   .prices{list-style:none}
-  .prices li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .prices li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
   .prices li:last-child{border:0}
-  .note{color:var(--muted);font-size:.8rem;margin:6px 0 10px}
-  .cta{display:block;text-align:center;padding:10px;border-radius:10px;background:var(--green);color:#fff;font-weight:700}
-  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cta{color:#10170f}}
+  .prices b{color:var(--gold-2);font-weight:600}
+  .note{color:var(--muted);font-size:.8rem;margin:6px 0 12px}
+  .cta{display:block;text-align:center;padding:11px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1b1a12;font-weight:700;transition:transform .3s var(--ease),box-shadow .3s}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px -6px rgba(214,186,130,.6)}
 
-  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:20px}
-  .chips span{font-size:.78rem;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:22px;position:relative;z-index:1}
+  .chips span{font-size:.76rem;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
 
-  .strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -16px 0;padding:0 16px 4px;scrollbar-width:none}
-  .strip::-webkit-scrollbar{display:none}
-  .strip img{flex:none;width:150px;height:150px;object-fit:cover;border-radius:12px;scroll-snap-align:start}
+  /* Carrossel infinito de fotos */
+  .marquee{margin:22px -16px 0;overflow:hidden;position:relative;z-index:1;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .track{display:flex;gap:10px;width:max-content;animation:slide 28s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .track img{width:150px;height:170px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+  @keyframes slide{to{transform:translateX(calc(-50% - 5px))}}
 
-  footer{text-align:center;margin-top:20px;font-size:.75rem;color:var(--muted)}
-  footer a{text-decoration:underline}
+  footer{text-align:center;margin-top:24px;font-size:.74rem;color:var(--muted);position:relative;z-index:1}
+  footer .sig{margin-top:8px;letter-spacing:.2em;text-transform:uppercase;font-size:.62rem;color:var(--gold)}
+
+  /* Entrada em cascata */
+  .reveal{opacity:0;transform:translateY(18px);filter:blur(4px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease);transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1;transform:none;filter:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none;filter:none}
+    h1{color:var(--ink)}
+  }
 </style>
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
 <div class="wrap">
   <header>
-    <div class="hero" role="img" aria-label="Sede do hotel cercada de natureza"></div>
+    <div class="hero" role="img" aria-label="Sede do hotel cercada de natureza"><div class="img"></div></div>
     <div class="profile">
-      <img class="avatar" src="avatar.jpg" alt="Cabanas do Hotel Fazenda Vale Real">
-      <h1>Hotel Fazenda Vale Real</h1>
-      <p class="meta">Serra Gaúcha · Caxias do Sul-RS</p>
-      <a class="meta" style="display:block" href="https://www.google.com/maps/search/?api=1&query=Hotel+Fazenda+Vale+Real+RS-452+km+26+Vila+Cristina+Caxias+do+Sul" target="_blank" rel="noopener"><span class="stars">★★★★☆</span> <b>4,1</b> · 775 avaliações no Google</a>
-      <span class="open"><span class="dot"></span>Aberto aos finais de semana</span>
+      <div class="ring reveal"><img src="avatar.jpg" alt="Cabanas do Hotel Fazenda Vale Real"></div>
+      <p class="kicker reveal">Serra Gaúcha · Caxias do Sul</p>
+      <h1 class="reveal">Hotel Fazenda Vale Real</h1>
+      <a class="meta reveal" href="https://www.google.com/maps/search/?api=1&query=Hotel+Fazenda+Vale+Real+RS-452+km+26+Vila+Cristina+Caxias+do+Sul" target="_blank" rel="noopener"><span class="stars">★★★★☆</span> <b>4,1</b> · 775 avaliações no Google</a>
+      <span class="open reveal"><span class="dot"></span>Aberto aos finais de semana</span>
     </div>
   </header>
 
   <nav class="links" aria-label="Links principais">
-    <a class="btn primary" data-wa="Olá! Vim pelo Instagram e quero saber das promoções 😊">
+    <a class="btn primary reveal" data-wa="Olá! Vim pelo Instagram e quero saber das promoções 😊">
       <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></span>
       <span>Promoção no WhatsApp<small>Fale agora com a nossa equipe</small></span>
       <span class="arr">→</span>
     </a>
 
-    <a class="btn" data-wa="Olá! Quero fazer uma reserva de HOSPEDAGEM. Pode me passar datas e valores?">
+    <a class="btn reveal" data-wa="Olá! Quero fazer uma reserva de HOSPEDAGEM. Pode me passar datas e valores?">
       <span class="ic">🛏️</span><span>Reservar hospedagem<small>Cabanas em meio à natureza</small></span><span class="arr">→</span>
     </a>
 
-    <details>
+    <details class="reveal">
       <summary><span class="ic">☀️</span><span>Passar o Dia · Domingo<small>Ver valores · das 9h às 17h</small></span><span class="arr">⌄</span></summary>
       <div class="panel">
         <ul class="prices">
@@ -108,7 +149,7 @@
       </div>
     </details>
 
-    <details>
+    <details class="reveal">
       <summary><span class="ic">🎆</span><span>Pacote Réveillon<small>3 diárias · R$ 2.000 o casal</small></span><span class="arr">⌄</span></summary>
       <div class="panel">
         <p class="note" style="margin-top:8px">3 diárias com café da manhã, lazer completo e muita tranquilidade. Vagas limitadas.</p>
@@ -116,30 +157,32 @@
       </div>
     </details>
 
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Fazenda+Vale+Real+RS-452+km+26+Vila+Cristina+Caxias+do+Sul" target="_blank" rel="noopener">
+    <a class="btn reveal" href="https://www.google.com/maps/search/?api=1&query=Hotel+Fazenda+Vale+Real+RS-452+km+26+Vila+Cristina+Caxias+do+Sul" target="_blank" rel="noopener">
       <span class="ic">📍</span><span>Como chegar<small>RS-452, km 26 · Vila Cristina</small></span><span class="arr">↗</span>
     </a>
 
-    <a class="btn" href="https://www.instagram.com/hotelfazendavalereal/" target="_blank" rel="noopener">
+    <a class="btn reveal" href="https://www.instagram.com/hotelfazendavalereal/" target="_blank" rel="noopener">
       <span class="ic">📸</span><span>Instagram<small>@hotelfazendavalereal</small></span><span class="arr">↗</span>
     </a>
   </nav>
 
-  <div class="chips" aria-label="Diferenciais">
+  <div class="chips reveal" aria-label="Diferenciais">
     <span>🏊 Piscina</span><span>🐴 Cavalgada</span><span>🌊 Rio</span><span>🛖 Cabanas</span><span>🍽️ Almoço</span><span>🐶 Pet friendly</span>
   </div>
 
-  <div class="strip" aria-label="Fotos do hotel">
-    <img src="sede.jpg" alt="Sede do hotel com jardim e palmeiras" loading="lazy">
-    <img src="prainha.jpg" alt="Deck e piscina natural à beira do rio" loading="lazy">
-    <img src="piscina.jpg" alt="Piscina e jardim do hotel" loading="lazy">
-    <img src="rio.jpg" alt="Rio com águas cristalinas" loading="lazy">
-    <img src="avatar.jpg" alt="Cabanas rústicas do hotel" loading="lazy">
+  <div class="marquee reveal" aria-label="Fotos do hotel">
+    <div class="track">
+      <img src="sede.jpg" alt="Sede do hotel com jardim e palmeiras">
+      <img src="prainha.jpg" alt="Deck e piscina natural à beira do rio">
+      <img src="piscina.jpg" alt="Piscina e jardim do hotel">
+      <img src="rio.jpg" alt="Rio com águas cristalinas">
+      <img src="avatar.jpg" alt="Cabanas rústicas do hotel">
+    </div>
   </div>
 
-  <footer>
+  <footer class="reveal">
     <p>WhatsApp (51) 98150-7256 · RS-452, km 26, Caxias do Sul-RS</p>
-    <p style="margin-top:6px">Site por <a href="#">Life Creative</a></p>
+    <p class="sig">Site por <a href="#">Life Creative</a></p>
   </footer>
 </div>
 
@@ -150,6 +193,28 @@
     el.href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(el.dataset.wa);
     el.target = "_blank"; el.rel = "noopener";
   });
+
+  // Duplica as fotos para o carrossel girar sem emenda
+  const track = document.querySelector(".track");
+  [...track.children].forEach(img => { const c = img.cloneNode(); c.alt = ""; c.setAttribute("aria-hidden","true"); track.appendChild(c); });
+
+  // Entrada em cascata
+  const items = document.querySelectorAll(".reveal");
+  items.forEach((el, i) => el.style.setProperty("--d", (i * 0.07) + "s"));
+  requestAnimationFrame(() => requestAnimationFrame(() => items.forEach(el => el.classList.add("in"))));
+
+  // Partículas douradas
+  const glow = document.querySelector(".glow");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement("i");
+      p.style.left = Math.random() * 100 + "%";
+      p.style.animationDuration = 9 + Math.random() * 10 + "s";
+      p.style.animationDelay = -Math.random() * 15 + "s";
+      const s = 2 + Math.random() * 3; p.style.width = p.style.height = s + "px";
+      glow.appendChild(p);
+    }
+  }
 </script>
 </body>
 </html>
